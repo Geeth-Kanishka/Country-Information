@@ -1,0 +1,35 @@
+const AuthService = require("../service/authService");
+
+class AuthController {
+  static async register(req, res) {
+    try {
+      const { name, email, password } = req.body;
+      if (!name || !email || !password) {
+        return res.status(400).json({ error: "All fields are required" });
+      }
+      const userId = await AuthService.registerUser(name, email, password);
+      res.status(201).json({ message: "User registered successfully", userId });
+    } catch (error) {
+      console.error("Error!!!", error);
+      res.status(500).json({ error: error.message });
+    }
+  }
+
+  static async login(req, res) {
+    try {
+      const { email, password } = req.body;
+      if (!email || !password) {
+        return res
+          .status(400)
+          .json({ error: "Email and password are required" });
+      }
+      const token = await AuthService.loginUser(email, password);
+      res.status(200).json({ message: "Login successful", token });
+    } catch (error) {
+      console.error("Error!!!", error);
+      res.status(401).json({ error: error.message });
+    }
+  }
+}
+
+module.exports = AuthController;
