@@ -19,6 +19,19 @@ db.serialize(() => {
       password TEXT
     )
   `);
+
+  db.run(`
+      CREATE TABLE IF NOT EXISTS api_keys (
+          id TEXT PRIMARY KEY,
+          key TEXT UNIQUE NOT NULL,
+          user_id TEXT NOT NULL,
+          name TEXT NOT NULL,
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+          last_used DATETIME,
+          is_active BOOLEAN DEFAULT 1,
+          FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+      )
+  `);
 });
 
 module.exports = db;
