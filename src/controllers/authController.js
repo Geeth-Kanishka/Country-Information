@@ -24,7 +24,13 @@ class AuthController {
           .json({ error: "Email and password are required" });
       }
       const token = await AuthService.loginUser(email, password);
-      res.status(200).json({ message: "Login successful", token });
+      res.cookie('authToken', token, {
+        httpOnly : true,
+        maxAge: 60 * 60 * 1000,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'Strict'
+      })
+      res.status(200).json({ message: "Login successful" });
     } catch (error) {
       console.error("Error!!!", error);
       res.status(401).json({ error: error.message });

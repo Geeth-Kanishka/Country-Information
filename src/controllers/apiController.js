@@ -5,6 +5,7 @@ class ApiController {
     try {
       const { name } = req.body;
       const userId = req.user.id;
+      console.log(name, userId)
       if (!name) {
         return res.status(400).json({ error: "All fields are required" });
       }

@@ -1,5 +1,6 @@
 const UserDAO = require("../models/userModel");
-const { generateHash, verifypassword } = require("../utility/passwordUtility");
+const jwt = require("jsonwebtoken");
+const {generateHash, verifypassword} = require('../utility/passwordUtility');
 
 class AuthService {
   async registerUser(name, email, password) {
@@ -7,8 +8,9 @@ class AuthService {
     if (existingUser) {
       throw new Error("User already exists");
     }
+
     //const hashedPassword = await bcrypt.hash(password, 10);
-    const hashedPassword = await generateHash(password);
+    const hashedPassword = await generateHash(password)
     const userId = await UserDAO.createUser(name, email, hashedPassword);
     return userId;
   }
@@ -24,7 +26,9 @@ class AuthService {
     if (!isPasswordValid) {
       throw new Error("Invalid password");
     }
-    return user.userId;
+    delete user.password;
+    const token = jwt.sign({ id: user.id }, "secret-key", { expiresIn: "1m" });
+    return token;
   }
 }
 
