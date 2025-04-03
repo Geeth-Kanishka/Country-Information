@@ -2,10 +2,16 @@ const jwt = require("jsonwebtoken");
 
 const authMiddleware = (req, res, next) => {
   //const token = req.header("Authorization")?.replace("Bearer ", "");
-  const token = req.cookies['authToken'];
-
+  const token = req.cookies["authToken"];
   if (!token) {
-    return res.status(401).json({ error: "No token provided" });
+    res.clearCookie("authToken");
+    if (req.xhr) {
+      return res
+        .status(401)
+        .json({ error: "No token provided", redirectTo: "/" });
+    } else {
+      return res.redirect("/");
+    }
   }
 
   try {
@@ -13,7 +19,16 @@ const authMiddleware = (req, res, next) => {
     req.user = decoded;
     next();
   } catch (error) {
-    return res.status(401).json({ error: "Invalid or expired token" });
+    // return res.status(401).json({ error: "Invalid or expired token" });
+    res.clearCookie("authToken");
+    if (req.xhr) {
+      console.log("xhr");
+      return res
+        .status(401)
+        .json({ error: "No token provided", redirectTo: "/" });
+    } else {
+      return res.redirect("/");
+    }
   }
 };
 

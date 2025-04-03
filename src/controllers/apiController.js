@@ -16,6 +16,20 @@ class ApiController {
       res.status(500).json({ error: error.message });
     }
   }
+
+  static async getAllKeys(req, res) {
+    try {
+      const userId = req.user.id;
+      console.log( userId)
+
+      const apiKeys = await ApiService.getAllKeys(userId);
+      console.log("keys:::", apiKeys)
+      res.render("manageApiKeys", { apiKeys }); //implement
+    } catch (error) {
+      console.error("Error during api key creation:", error);
+      res.status(500).json({ error: error.message });
+    }
+  }
 }
 
 module.exports = ApiController;

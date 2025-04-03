@@ -4,8 +4,8 @@ class ApiKeymodel {
   async createApiKey({ userId, id, key, name }) {
     return new Promise((resolve, reject) => {
       db.run(
-        "INSERT INTO api_keys (id, key,user_id, name) VALUES (?, ?, ?, ?)",
-        [id, key, name, userId],
+        "INSERT INTO api_keys (key,user_id, name) VALUES ( ?, ?, ?)",
+        [ key, userId, name],
         function (err) {
           if (err) {
             return reject(err);
@@ -32,6 +32,20 @@ class ApiKeymodel {
             }
             resolve(row);
           }
+        }
+      );
+    });
+  }
+
+  async getAllKeys({ userId }) {
+    console.log("id her:", userId)
+    return new Promise((resolve, reject) => {
+      db.all(
+        "SELECT id, key, name, last_used FROM api_keys WHERE user_id = ?",
+        [userId],
+        (err, rows) => {
+          if (err) reject(err);
+          resolve(rows);
         }
       );
     });

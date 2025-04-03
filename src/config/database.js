@@ -22,7 +22,7 @@ db.serialize(() => {
 
   db.run(`
       CREATE TABLE IF NOT EXISTS api_keys (
-          id TEXT PRIMARY KEY,
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
           key TEXT UNIQUE NOT NULL,
           user_id TEXT NOT NULL,
           name TEXT NOT NULL,
