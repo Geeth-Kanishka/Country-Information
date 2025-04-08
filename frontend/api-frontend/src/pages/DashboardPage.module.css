@@ -1,0 +1,113 @@
+.spinner_container {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.top_container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.dashboard_container {
+    margin: 20px 20px 0 20px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.dashboard_container_small {
+    width: 50%;
+    margin: 20px 0 0 20px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.dashboard_container_small_flag {
+    width: 200px;
+    margin: 20px 0 0 20px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+
+.apiKeyMessage,
+.manageErrorMessage,
+.countryMessage {
+    color: red;
+    font-weight: 600;
+    font-weight: 600;
+}
+
+table {
+    width: 100%;
+    font-size: 13px;
+    border-collapse: collapse;
+    margin-top: 10px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    color: white;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #007bff;
+}
+
+td {
+    color: #333;
+}
+
+.countryForm {
+    align-items: center;
+    gap: 10px;
+}
+
+button {
+    height: 35px;
+}
+.form_container {
+    min-width: 320px;
+    max-width: 320px;
+}
+
+.info_area {
+    gap: 6px;
+    display: grid;
+} 
+
+.info_container {
+    font-size: 16px;
+    font-weight: 600;
+    width: 340px;
+    color: #444;
+    gap: 10px;
+    background-color: #f1f1f1;
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: flex;
+}
+
+.api_error_container,
+.country_error_container{
+    color: red !important;
+    width: 340px;
+    display: flex;
+    font-size: 16px;
+    font-weight: 600;
+    border: 2px dotted;
+    gap: 10px;
+    background-color: #f1f1f1;
+    padding: 9px 14px;
+    border-radius: 8px;
+}
