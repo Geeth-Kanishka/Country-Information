@@ -17,14 +17,14 @@ git clone https://github.com/Geeth-Kanishka/advanced_server_side_CW.git
 
 ## Local Instructions
 
-cd backend
-npm install
-cd ..
-cd .\frontend\api-frontend\
-npm install
-npm start
+1. cd backend
+2. npm install
+3. cd ..
+4. cd .\frontend\api-frontend\
+5. npm install
+6. npm start
 
-Open new Terminal
+7. Open new Terminal
 
-cd backend
-node index.js
+8. cd backend
+9. node index.js
